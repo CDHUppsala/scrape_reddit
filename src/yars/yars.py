@@ -6,6 +6,7 @@ import logging
 import requests
 from urllib3.util.retry import Retry
 from requests.adapters import HTTPAdapter
+import json
 
 logger = logging.basicConfig(
     filename="YARS.log",
@@ -90,8 +91,10 @@ class YARS:
             return None
 
         main_post = post_data[0]["data"]["children"][0]["data"]
+        print("prout:", json.dumps(main_post, indent=2))
         title = main_post["title"]
         body = main_post.get("selftext", "")
+
 
         comments = self._extract_comments(post_data[1]["data"]["children"])
         logging.info("Successfully scraped post: %s", title)
@@ -107,6 +110,7 @@ class YARS:
                     "author": comment_data.get("author", ""),
                     "body": comment_data.get("body", ""),
                     "score": comment_data.get("score",""),
+                    "created_utc": comment_data.get("created_utc",""),
                     "replies": [],
                 }
 
