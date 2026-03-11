@@ -1,6 +1,9 @@
 =======
 Project operated under the frame of Center for Digital Humanities Uppsala.
 ![CDHU logo](uu_logo.png)
+<img src="uu_logo.png" alt="drawing" style="width:100px;"/>
+
+
 
 #Description:
 
