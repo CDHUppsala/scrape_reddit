@@ -1,7 +1,4 @@
-=======
-Project operated under the frame of Center for Digital Humanities Uppsala.
-![CDHU logo](uu_logo.png)
-<img src="uu_logo.png" alt="drawing" style="width:100px;"/>
+
 
 
 
@@ -43,6 +40,7 @@ rm data/<term>.json #make sure to remove the downloaded original once anonymisat
 
 Example:
 ```
+cd example
 python fetch_post.py The_burden_of_loyalty
 ```
 
@@ -58,5 +56,9 @@ This folder is a modified version of the [Yars](https://github.com/datavorous/ya
  or mardubr-github@yahoo.fr . www.mariedubremetz.com
 * Karl Berglund (Researcher at Department of Literature and Rhetoric of Uppsala University) project director and initiator of this project.
  Project operated under the frame of Center for Digital Humanities Uppsala, make sure to cite both the authors and the center when mentioning it.
+ 
+ =======
+Project operated under the frame of Center for Digital Humanities Uppsala.
+![CDHU logo](uu_logo.png)
 
 
