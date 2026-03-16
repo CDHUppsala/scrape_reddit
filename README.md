@@ -7,13 +7,13 @@ https://www.reddit.com/r/Blacklibrary/
 
 Reddit more and more restrains access to [data collection for researchers](https://www.reddit.com/r/redditdev/comments/1qq614s/reddit_api_access_request_for_academic_researchers/). And greedy collection of data is not without raising questions of ethics. Thus this method does not rely on API key, is limited to most interesting posts and is semi manual. It is suitable for researchers with targeted research over reddit that know how to sort out and limitate the amount of useful data intake for their project.
 
-# Pre-requisit (Semi-manual)
+# Pre-requisits (Semi-manual)
 - Make a list of the search terms you are interested in within your subreddit. For instance [Horus_heresy_searches.txt](Horus_heresy_searches.txt)
-Search each term within your subreddit don't forget to put quotes for multiple term search such as "Age of darkness". Make sure you trigger the option "sort by comment counts" before the scroll and export of all the links.  Then scroll all the way down to make sure all the post appear. Then extract all the links containing "Blacklibrary/comments/". To do so we used the add on [link extractor](https://link-extractor.cssnr.com/)
-
-To scroll the page manually all the way down, there exists scroll add ons for browser. We used hard coded xdotool terminal code [scroll_links.sh](example/autoscroll_linkextractor/scroll_links.sh) to automate it.
-
-Save the result into a txt file such as [The_burden_of_loyalty.txt](example/autoscroll_linkextractor/The_burden_of_loyalty.txt).
+- Search each term within your subreddit don't forget to put quotes for multiple term search such as "Age of darkness". 
+- Make sure you trigger the option "sort by comment counts" before the scroll and export of all the links.
+- Then scroll all the way down to make sure all the post appear. To scroll the page manually all the way down, there exists scroll add ons for browser. We used hard coded xdotool terminal code [scroll_links.sh](example/autoscroll_linkextractor/scroll_links.sh) to automate it.
+- Then extract all the links containing "Blacklibrary/comments/". To do so we used the add on [link extractor](https://link-extractor.cssnr.com/)
+- Save the result into a txt file such as [The_burden_of_loyalty.txt](example/autoscroll_linkextractor/The_burden_of_loyalty.txt).
 
 Then run the script [fetch_post.py](example/fetch_post.py)
 
@@ -30,6 +30,7 @@ source .env/bin/activate
 cd example
 python fetch_post.py <term>
 python anonymise.py <term>
+#check that data and anonymisation was done correctly
 rm data/<term>.json #make sure to remove the downloaded original once anonymisation done.
 ```
 Your working environement will be in the "example" folder.
@@ -56,7 +57,11 @@ If everything looks fine finally run
 rm data/<term>.json
 ```
 
-
+# Extra
+Some automation scripts are there to help running the procedure in a more systematic way:
+[run_scrape.sh](example/run_scrape.sh)
+[all.sh](example/all.sh)
+Make sure to adapt them to your case.
 
 
 
