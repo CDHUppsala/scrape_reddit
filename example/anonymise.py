@@ -2,68 +2,63 @@ import json
 import hashlib
 import os
 from collections import OrderedDict
-from datetime import datetime  # Import ajouté pour gérer les dates proprement
+from datetime import datetime
+import argparse
 
 if os.path.exists("secret.txt"):
     print("File secret.txt exists taking it as a SALT")
     f = open("secret.txt", "r").readlines()
-    SALT=f[0].strip()
+    SALT = f[0].strip()
 else:
     print("File does not exist taking demo as a SALT please create a secret.txt to secure the dataset")
-    SALT="demo"
+    SALT = "demo"
 
 
-#SALT = "kalle2026"
 def get_hash(texte):
-    """Génère un hash SHA-256 pour une chaîne de caractères."""
+    """Generate SHA-256 hash for a string."""
     return hashlib.sha256((SALT + texte).encode('utf-8')).hexdigest()
 
 def tronquer_date(date_str):
     """
-    Tronque les minutes et secondes d'une date pour ne garder que l'heure.
-    Convertit 'YYYY-MM-DD HH:MM:SS' en 'YYYY-MM-DD HH:00:00'.
+    Truncate minutes and seconds from a date to keep only the hour.
+    Convert 'YYYY-MM-DD HH:MM:SS' to 'YYYY-MM-DD HH:00:00'.
     """
     try:
-        # On parse la chaîne de caractères en objet datetime
         dt = datetime.strptime(date_str, "%Y-%m-%d %H:%M:%S")
-        # On force les minutes, secondes et microsecondes à 0
         dt = dt.replace(minute=0, second=0, microsecond=0)
-        # On reconvertis en chaîne de caractères
         return dt.strftime("%Y-%m-%d %H:%M:%S")
     except Exception:
-        # Si le format n'est pas celui attendu, on retourne la chaîne originale
         return date_str
 
 def traiter_donnees(donnees, map_auteurs):
     """
-    Fonction récursive pour parcourir et nettoyer le JSON.
+    Recursive function to traverse and clean the JSON.
     """
     if isinstance(donnees, dict):
         nouveau_dict = OrderedDict()
         for cle, valeur in donnees.items():
 
-            # 1. Anonymisation du champ 'author'
+            # 1. Anonymize 'author' field
             if cle == 'author' and isinstance(valeur, str):
                 if valeur == "[deleted]":
                     nouveau_dict[cle] = "[deleted]"
                 else:
                     if valeur not in map_auteurs:
                         map_auteurs[valeur] = "user_" + get_hash(valeur)[:8]
-
                     nouveau_dict[cle] = map_auteurs[valeur]
 
-            # 2. Hachage du champ 'permalink'
+            # 2. Hash 'permalink' field
             elif cle == 'permalink' and isinstance(valeur, str):
                 nouveau_dict[cle] = "hash_" + get_hash(valeur)[:12]
             # 2.2 Hash link_id and parent_id
             elif cle in ('link_id', 'parent_id') and isinstance(valeur, str):
                 nouveau_dict[cle] = "hash_" + get_hash(valeur)[:12]
-            
-            # 3. Troncation des dates (corrigée)
-            elif cle in ('created', 'created_utc') and isinstance(valeur, str): # correction syntaxique et
-                nouveau_dict[cle] = tronquer_date(valeur) # correction logique ici
 
-            # 4. Récursion
+            # 3. Truncate dates (fixed)
+            elif cle in ('created', 'created_utc') and isinstance(valeur, str):
+                nouveau_dict[cle] = tronquer_date(valeur)
+
+            # 4. Recursion
             else:
                 nouveau_dict[cle] = traiter_donnees(valeur, map_auteurs)
 
@@ -80,13 +75,13 @@ def traiter_donnees(donnees, map_auteurs):
 
 def nettoyer_fichier_json(input_filename, output_filename):
     """
-    Lit le fichier JSON, applique les nettoyages et sauvegarde le résultat.
+    Read JSON file, apply cleaning, and save result.
     """
-    print(f"Traitement de {input_filename}...")
+    print(f"Processing {input_filename}...")
 
     try:
         if not os.path.exists(input_filename):
-            print(f"Erreur : Le fichier {input_filename} n'existe pas.")
+            print(f"Error: File {input_filename} does not exist.")
             return
 
         map_auteurs = {}
@@ -97,19 +92,23 @@ def nettoyer_fichier_json(input_filename, output_filename):
         with open(output_filename, 'w', encoding='utf-8') as f:
             json.dump(donnees_propre, f, ensure_ascii=False, indent=2)
 
-        print(f"Fichier nettoyé et sauvegardé sous : {output_filename}")
-        print("Opérations effectuées :")
-        print("- Pseudonymisation des auteurs (author)")
-        print("- Hachage des permalinks (permalink)")
-        print("- Regroupement des dates - Heure pile exacte (HH:00:00)")
+        print(f"Cleaned file saved as: {output_filename}")
+        print("Operations performed:")
+        print("- Author pseudonymization (author)")
+        print("- Permalink hashing (permalink)")
+        print("- Date grouping - Exact hour (HH:00:00)")
 
     except FileNotFoundError:
-        print(f"Erreur : Le fichier {input_filename} n'a pas été trouvé.")
+        print(f"Error: File {input_filename} not found.")
     except Exception as e:
-        print(f"Une erreur s'est produite : {e}")
+        print(f"An error occurred: {e}")
 
 if __name__ == "__main__":
-    input_fichier = "Wolfsbane.json"
-    output_fichier = "Wolfsbane_cleaned.json"
+    parser = argparse.ArgumentParser(description="Clean and anonymize a JSON file.")
+    parser.add_argument("filename", type=str, help="Name of the JSON file (without extension) to process.")
+    args = parser.parse_args()
+
+    input_fichier = f"{args.filename}.json"
+    output_fichier = f"{args.filename}_cleaned.json"
 
     nettoyer_fichier_json(input_fichier, output_fichier)
