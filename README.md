@@ -1,22 +1,17 @@
+# Description
 
-
-
-
-#Description:
+This folder is a modified version of the [Yars](https://github.com/datavorous/yars) that aims at reproducable captation of data from Reddit.
 
 The overall goal is to download data from the following subreddit:
 https://www.reddit.com/r/Blacklibrary/
 
 Reddit more and more restrains access to [data collection for researchers](https://www.reddit.com/r/redditdev/comments/1qq614s/reddit_api_access_request_for_academic_researchers/). And greedy collection of data is not without raising questions of ethics. Thus this method does not rely on API key, is limited to most interesting posts and is semi manual. It is suitable for researchers with targeted research over reddit that know how to sort out and limitate the amount of useful data intake for their project.
 
-
-
-
-# Step one (Semi-manual)
-Make a list of the search terms you are interested in within your subreddit. For instance [Horus_heresy_searches.txt](Horus_heresy_searches.txt)
+# Pre-requisit (Semi-manual)
+- Make a list of the search terms you are interested in within your subreddit. For instance [Horus_heresy_searches.txt](Horus_heresy_searches.txt)
 Search each term within your subreddit don't forget to put quotes for multiple term search such as "Age of darkness". Make sure you trigger the option "sort by comment counts" before the scroll and export of all the links.  Then scroll all the way down to make sure all the post appear. Then extract all the links containing "Blacklibrary/comments/". To do so we used the add on [link extractor](https://link-extractor.cssnr.com/)
 
-To scroll the page manually all the way down, there exists scroll add ons for browser. We used hard coded xdotool terminal code [example/autoscroll_linkextractor/scroll_links.sh](scroll_links.sh) to automate it.
+To scroll the page manually all the way down, there exists scroll add ons for browser. We used hard coded xdotool terminal code [scroll_links.sh](example/autoscroll_linkextractor/scroll_links.sh) to automate it.
 
 Save the result into a txt file such as [The_burden_of_loyalty.txt](example/autoscroll_linkextractor/The_burden_of_loyalty.txt).
 
@@ -37,7 +32,7 @@ python fetch_post.py <term>
 python anonymise.py <term>
 rm data/<term>.json #make sure to remove the downloaded original once anonymisation done.
 ```
-
+Your working environement will be in the "example" folder.
 Example:
 ```
 cd example
@@ -45,10 +40,24 @@ python fetch_post.py The_burden_of_loyalty
 ```
 
 
+The output will be data/new_<term>.json
+
+If the scraping broke add the last link you will see in your terminal to the <term>.log.txt it will skip it. Then remove the "new_" part to the data/new_<term>.json and rerun 
+```bash 
+python fetch_post.py <term>
+```
+If everything went fine remove the "new_" part in the name.
+Then still in the example folder run
+```bash 
+python anonymise.py <term>
+```
+If everything looks fine finally run
+```bash
+rm data/<term>.json
+```
 
 
 
-This folder is a modified version of the [Yars](https://github.com/datavorous/yars) that aims at reproducable captation of data from Reddit.
 
 
 ## Authors
