@@ -7,6 +7,8 @@ https://www.reddit.com/r/Blacklibrary/
 
 Reddit more and more restrains access to [data collection for researchers](https://www.reddit.com/r/redditdev/comments/1qq614s/reddit_api_access_request_for_academic_researchers/). And greedy collection of data is not without raising questions of ethics. Thus this method does not rely on API key, is limited to most interesting posts and is semi manual. It is suitable for researchers with targeted research over reddit that know how to sort out and limitate the amount of useful data intake for their project.
 
+This scrapping method is *not* entirely automated. It can be time consuming (manual search on reddit) thus we do not recommand it for more than a 100 search on your subreddit. In our example this resulted in the collect of ~80 000 comments.
+
 # Pre-requisits (Semi-manual)
 - Make a list of the search terms you are interested in within your subreddit. For instance [Horus_heresy_searches.txt](Horus_heresy_searches.txt)
 - Search each term within your subreddit don't forget to put quotes for multiple term search such as "Age of darkness". 
