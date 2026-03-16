@@ -61,8 +61,7 @@ rm data/<term>.json
 
 # Extra
 Some automation scripts are there to help running the procedure in a more systematic way:
-[run_scrape.sh](example/run_scrape.sh)
-[all.sh](example/all.sh)
+[run_scrape.sh](example/run_scrape.sh) and [all.sh](example/all.sh)
 Make sure to adapt them to your case.
 
 
