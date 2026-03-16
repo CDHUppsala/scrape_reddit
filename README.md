@@ -1,6 +1,6 @@
 # Description
 
-This folder is a modified version of the [Yars](https://github.com/datavorous/yars) that aims at reproducable captation of data from Reddit.
+This folder is a modified version of the [Yars](https://github.com/datavorous/yars) folder that aims at reproducable captation of data from Reddit.
 
 The overall goal is to download data from the following subreddit:
 https://www.reddit.com/r/Blacklibrary/
